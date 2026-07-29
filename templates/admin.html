@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+</head>
+
+<body>
+    <nav>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <h1>Welcome to Admin Page</h1>
+
+    <form action="{{ url_for('add_contact') }}" method="POST" id="form">
+
+        <label for="country">Select Country</label>
+
+        <select id="country" name="country" required>
+            <option value="">Choose Country</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+        </select>
+
+
+        <!-- INDIA STATE -->
+
+        <div class="india-box">
+
+            <label for="india-state">Select State</label>
+            <select name="india" id="india-state">
+                <option value="">Choose state</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Goa">Goa</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Assam">Assam</option>
+            </select>
+
+        </div>
+
+
+        <!-- USA STATE -->
+
+        <div class="usa-box">
+            <label for="usa-state">Select State</label>
+            <select name="usa" id="usa-state">
+                <option value="">Choose state</option>
+                <option value="California">California</option>
+                <option value="Florida">Florida</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Hawaii">Hawaii</option>
+                <option value="New York">New York</option>
+            </select>
+
+        </div>
+        <!-- CITY -->
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" placeholder="Enter city" required>
+        <!-- AREA -->
+        <p>Please select the area:</p>
+        <input type="radio" id="small" name="city_area" value="Small" required>
+        <label for="small">Small</label>
+        <input type="radio" id="medium" name="city_area" value="Medium">
+        <label for="medium">Medium</label>
+        <input type="radio" id="large" name="city_area" value="Large">
+        <label for="large">Large</label>
+
+        <!-- HUBS -->
+
+        <p>Select hubs:</p>
+        <input type="checkbox" id="it" name="hub" value="IT Hub" class="hub">
+        <label for="it">IT Hub</label>
+        <input type="checkbox" id="manu" name="hub" value="Manufacturing" class="hub">
+        <label for="manu">Manufacturing</label>
+        <input type="checkbox" id="fin" name="hub" value="Finance" class="hub">
+        <label for="fin">Finance</label>
+
+
+        <!-- DESCRIPTION -->
+
+        <label for="desc">Description:</label>
+        <textarea name="desc" id="desc" rows="5" placeholder="Enter description" required></textarea>
+
+        <input type="submit" value="Submit">
+
+    </form>
+
+
+    <!-- TABLE -->
+
+    <table id="data-table">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Country</th>
+                <th>State</th>
+                <th>City</th>
+                <th>Area</th>
+                <th>Hub</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for contact in contacts %}
+
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ contact[0] }}</td>
+                <td>{{ contact[1] }}</td>
+                <td>{{ contact[2] }}</td>
+                <td>{{ contact[3] }}</td>
+                <td>{{ contact[4] }}</td>
+                <td>{{ contact[5] }}</td>
+                <td>
+                    <a href="{{ url_for('delete_contact', index=loop.index0) }}" class="delete-btn">
+                        Delete
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
